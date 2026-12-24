@@ -1,11 +1,258 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My JARVIS AI</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVIS AI Assistant</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: radial-gradient(circle, #062c50, #020814 65%);
+    color: #00d9ff;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+header {
+    text-align: center;
+    padding: 25px 10px;
+    letter-spacing: 5px;
+    text-shadow: 0 0 15px #00d9ff;
+}
+
+header h1 {
+    font-size: 30px;
+}
+
+.status {
+    color: #75eaff;
+    font-size: 12px;
+    margin-top: 10px;
+    letter-spacing: 3px;
+}
+
+.container {
+    max-width: 700px;
+    margin: auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.core {
+    width: 190px;
+    height: 190px;
+    border: 3px solid #00d9ff;
+    border-radius: 50%;
+    margin: 35px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 20px #00d9ff,
+                inset 0 0 25px #00d9ff;
+    animation: pulse 2s infinite;
+}
+
+.core span {
+    font-size: 45px;
+    text-shadow: 0 0 20px #00d9ff;
+}
+
+@keyframes pulse {
+    0%,100% {
+        transform: scale(1);
+        box-shadow: 0 0 15px #00d9ff,
+                    inset 0 0 15px #00d9ff;
+    }
+    50% {
+        transform: scale(1.06);
+        box-shadow: 0 0 40px #00d9ff,
+                    inset 0 0 30px #00d9ff;
+    }
+}
+
+#response {
+    min-height: 50px;
+    margin: 20px 0;
+    color: #b7f5ff;
+    line-height: 1.6;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+button {
+    background: transparent;
+    border: 1px solid #00d9ff;
+    color: #00d9ff;
+    padding: 13px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    box-shadow: 0 0 10px #007bff;
+}
+
+button:hover {
+    background: #00d9ff;
+    color: #00101c;
+}
+
+.chat {
+    margin-top: 35px;
+    border: 1px solid #007bff;
+    padding: 15px;
+    border-radius: 12px;
+    background: #061a2b;
+}
+
+input {
+    width: 70%;
+    padding: 12px;
+    background: #020d19;
+    border: 1px solid #00d9ff;
+    color: white;
+    border-radius: 6px;
+    outline: none;
+}
+
+.chat button {
+    margin-top: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #528ca8;
+    font-size: 12px;
+}
+</style>
 </head>
+
 <body>
-    <h1>Welcome to JARVIS</h1>
-    <p>My Personal AI Assistant</p>
-    <button>Start JARVIS</button>
+
+<header>
+    <h1>J.A.R.V.I.S</h1>
+    <div class="status">PERSONAL AI ASSISTANT • ONLINE</div>
+</header>
+
+<div class="container">
+
+    <div class="core">
+        <span>J</span>
+    </div>
+
+    <h2>WELCOME BACK, SIR</h2>
+    <p id="response">Hello! Main JARVIS hoon. How can I help you?</p>
+
+    <div class="controls">
+        <button onclick="startListening()">🎙️ Speak</button>
+        <button onclick="speakText('Hello Sir. JARVIS is ready.')">🔊 Test Voice</button>
+    </div>
+
+    <div class="chat">
+        <h3>CHAT WITH JARVIS</h3>
+        <br>
+        <input id="userInput" type="text"
+        placeholder="Type your command...">
+        <br>
+        <button onclick="sendMessage()">SEND ➤</button>
+    </div>
+
+</div>
+
+<footer>
+    JARVIS AI SYSTEM © 2026
+</footer>
+
+<script>
+const response = document.getElementById("response");
+
+function speakText(text) {
+    if (!("speechSynthesis" in window)) {
+        response.innerText = "Voice is not supported in this browser.";
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "hi-IN";
+    speech.rate = 1;
+
+    window.speechSynthesis.speak(speech);
+}
+
+function sendMessage() {
+    const input = document.getElementById("userInput");
+    const message = input.value.trim().toLowerCase();
+
+    if (!message) return;
+
+    let answer = "Sir, main abhi basic mode mein hoon. AI brain abhi connect nahi hai.";
+
+    if (message.includes("hello") || message.includes("नमस्ते")) {
+        answer = "Hello Sir! JARVIS is ready.";
+    } else if (message.includes("your name") || message.includes("naam")) {
+        answer = "My name is JARVIS, your personal assistant.";
+    } else if (message.includes("time") || message.includes("समय")) {
+        answer = "Current time is " + new Date().toLocaleTimeString();
+    } else if (message.includes("date") || message.includes("तारीख")) {
+        answer = "Today's date is " + new Date().toLocaleDateString();
+    } else if (message.includes("help")) {
+        answer = "Sir, you can ask me my name, time, date or say hello.";
+    }
+
+    response.innerText = answer;
+    speakText(answer);
+    input.value = "";
+}
+
+function startListening() {
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+        response.innerText =
+            "Voice recognition is not supported. Try Chrome.";
+        return;
+    }
+
+    const recognition = new SpeechRecognition();
+    recognition.lang = "hi-IN";
+    recognition.continuous = false;
+
+    response.innerText = "Listening... Speak now.";
+
+    recognition.onresult = function(event) {
+        const transcript =
+            event.results[0][0].transcript;
+
+        document.getElementById("userInput").value =
+            transcript;
+
+        sendMessage();
+    };
+
+    recognition.onerror = function() {
+        response.innerText =
+            "Voice recognition error. Please try again.";
+    };
+
+    recognition.start();
+}
+</script>
+
 </body>
 </html>
